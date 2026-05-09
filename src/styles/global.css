@@ -1,0 +1,137 @@
+:root {
+  --color-bg: #050B17;
+  --color-bg-elevated: #0D1828;
+  --color-bg-card: #0D1828;
+  --color-border: rgba(232, 238, 247, 0.06);
+  --color-border-accent: rgba(30, 156, 232, 0.15);
+  --color-border-accent-strong: rgba(30, 156, 232, 0.3);
+
+  --color-text: #E8EEF7;
+  --color-text-muted: #8A9BB4;
+  --color-text-dim: #4A5878;
+
+  --color-navy: #1B2E5C;
+  --color-accent: #1E9CE8;
+  --color-accent-bright: #4FB3F0;
+  --color-accent-bg: rgba(30, 156, 232, 0.1);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --max-width: 1100px;
+  --content-padding: 32px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: var(--color-accent-bright);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+h1 { font-size: 42px; letter-spacing: -0.02em; }
+h2 { font-size: 26px; }
+h3 { font-size: 18px; }
+
+p { line-height: 1.7; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--content-padding);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.15s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+.btn-primary:hover {
+  background: var(--color-accent-bright);
+  color: var(--color-bg);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 0.5px solid rgba(232, 238, 247, 0.18);
+}
+
+.btn-secondary:hover {
+  background: rgba(232, 238, 247, 0.04);
+  color: var(--color-text);
+}
+
+.section-eyebrow {
+  color: var(--color-accent);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 8px;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  :root { --content-padding: 20px; }
+  h1 { font-size: 32px; }
+  h2 { font-size: 22px; }
+}

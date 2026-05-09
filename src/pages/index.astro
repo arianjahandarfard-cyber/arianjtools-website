@@ -1,0 +1,552 @@
+---
+import { SITE, RELEASE } from '../config';
+import '../styles/global.css';
+
+const featureCategories = [
+  "Milestone tracking",
+  "Schedule navigation",
+  "Ribbon shortcuts",
+  "Baseline tools",
+  "Custom field automation",
+  "IMS integration",
+];
+
+const credibility = [
+  "DoD programs",
+  "EVMS-compliant IMS",
+  "DCMA 14-point analysis",
+  "Large-scale schedules",
+];
+
+const features = [
+  {
+    icon: "M5 5h6l2 3h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm6 5v6m-3-3h6",
+    title: "Milestone Impact Tracker",
+    description: "Snapshot key milestone fields and capture schedule impact text on every recalc. Configure which Flag, Text, Date, and Number fields to track per project. Driver detection automatically flags the task with the largest delta.",
+  },
+  {
+    icon: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm10 17l-5.2-5.2",
+    title: "GoToUID",
+    description: "Jump directly to any task by Unique ID — even when filters or groups are active. Clears blockers automatically and selects the task in one keystroke. No more scrolling through 10,000-line schedules.",
+  },
+  {
+    icon: "M3 4h18v4H3zm0 6h8v10H3zm10 0h8v4h-8zm0 6h8v4h-8z",
+    title: "Custom Ribbon",
+    description: "Every AJ Tools command grouped logically on a dedicated ribbon tab. Stop digging through menus or memorizing macro names — your toolkit lives where you can see it.",
+  },
+  {
+    icon: "M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z",
+    title: "Baseline Tracking",
+    description: "Cycle through Baseline1–9 with proper rotation, rename baseline column titles in place, and apply graphical indicators to flag fields. Built around how schedulers actually manage rebaselines.",
+  },
+  {
+    icon: "M13 10V3L4 14h7v7l9-11h-7z",
+    title: "Built for Big Schedules",
+    description: "Tested on schedules with 5,000–10,000+ tasks. Direct property access and batched array reads keep operations responsive where typical macros stall or time out.",
+  },
+  {
+    icon: "M21 12a9 9 0 1 1-9-9c2.5 0 4.8 1 6.5 2.6L21 3v6h-6",
+    title: "Auto-Updates",
+    description: "Built-in updater pulls new releases automatically. You'll always know when there's a new version, with one click to install. No reinstalling, no version drift across machines.",
+  },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={SITE.tagline} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{SITE.brand} — {SITE.tagline}</title>
+  </head>
+  <body>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="logo">
+          <img src="/aj-logo.png" alt={SITE.name} />
+        </a>
+        <nav class="nav-main">
+          <a href="#features">Features</a>
+          <a href="#install">Download</a>
+          <a href="/docs">Documentation</a>
+          <a href="#support">Support</a>
+        </nav>
+        <div class="header-cta">
+          <a href="#install" class="btn btn-primary btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </a>
+        </div>
+      </div>
+      <div class="subnav">
+        <div class="container subnav-inner">
+          {featureCategories.map((cat) => <span>{cat}</span>)}
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="particles" aria-hidden="true">
+        <span style="top: 12%; left: 8%; width: 4px; height: 4px; opacity: 0.6;"></span>
+        <span style="top: 22%; right: 14%; width: 3px; height: 3px; opacity: 0.4;"></span>
+        <span style="top: 34%; left: 18%; width: 2px; height: 2px; opacity: 0.5;"></span>
+        <span style="top: 28%; right: 22%; width: 5px; height: 5px; opacity: 0.3;"></span>
+        <span style="top: 42%; left: 35%; width: 2px; height: 2px; opacity: 0.6;"></span>
+        <span style="top: 16%; right: 35%; width: 3px; height: 3px; opacity: 0.4;"></span>
+        <span style="top: 50%; left: 12%; width: 2px; height: 2px; opacity: 0.4;"></span>
+        <span style="top: 8%; left: 50%; width: 3px; height: 3px; opacity: 0.5;"></span>
+      </div>
+      <div class="container hero-content">
+        <span class="release-badge">v{RELEASE.version} · {RELEASE.releasedDate}</span>
+        <h1>The MS Project add-in built<br />by a scheduler, for schedulers.</h1>
+        <p class="hero-sub">A focused toolkit for serious IMS work. Milestone impact tracking, fast UID navigation, ribbon shortcuts, and baseline utilities — built for how schedulers actually work, not how Microsoft thinks they should.</p>
+        <div class="hero-actions">
+          <a href="#install" class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download {SITE.brand}
+          </a>
+          <a href="/docs" class="btn btn-secondary">Read the docs</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="credibility">
+      <div class="container">
+        <p class="credibility-eyebrow">Built for schedulers working on</p>
+        <div class="credibility-list">
+          {credibility.map((item, i) => (
+            <>
+              <span>{item}</span>
+              {i < credibility.length - 1 && <span class="dot">·</span>}
+            </>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="features">
+      <div class="container">
+        <span class="section-eyebrow">Capabilities</span>
+        <h2 class="section-title">Tools that fit your workflow</h2>
+        <div class="features-grid">
+          {features.map((feature) => (
+            <div class="feature-card">
+              <div class="feature-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d={feature.icon} />
+                </svg>
+              </div>
+              <h3>{feature.title}</h3>
+              <p>{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="screenshot-section">
+      <div class="container">
+        <div class="screenshot-card">
+          <span class="section-eyebrow">See it in action</span>
+          <h3>{SITE.brand} ribbon in Microsoft Project</h3>
+          <p class="screenshot-caption">A dedicated ribbon tab keeps every command one click away.</p>
+          <div class="screenshot-frame">
+            <div class="screenshot-placeholder">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+              <p>Screenshot coming soon</p>
+              <small>Replace this placeholder with a screenshot of the AJ Tools ribbon</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="install">
+      <div class="container install-inner">
+        <span class="section-eyebrow">Get started</span>
+        <h2>Install in two minutes</h2>
+        <p class="install-sub">Download the latest release, run the installer, and {SITE.brand} appears as a ribbon tab next to your existing MS Project tabs. Updates download automatically when new versions ship.</p>
+
+        <div class="install-steps">
+          <div class="install-step">
+            <span class="step-number">1</span>
+            <p>Download the {SITE.brand} installer below.</p>
+          </div>
+          <div class="install-step">
+            <span class="step-number">2</span>
+            <p>Double-click the installer and follow the prompts. Windows may ask you to confirm — click "Run anyway" if SmartScreen warns about an unrecognized publisher.</p>
+          </div>
+          <div class="install-step">
+            <span class="step-number">3</span>
+            <p>Open Microsoft Project. The "{SITE.brand}" tab appears in the ribbon. That's it.</p>
+          </div>
+        </div>
+
+        <div class="install-cta">
+          <a href={RELEASE.downloadUrl} class="btn btn-primary btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download v{RELEASE.version}
+          </a>
+          <p class="install-meta">{RELEASE.requirements}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="support" class="support">
+      <div class="container support-inner">
+        <span class="section-eyebrow">Support</span>
+        <h2>Built and maintained by an active scheduler</h2>
+        <p class="support-text">{SITE.brand} is developed by {SITE.author}, an Integrated Master Schedule analyst working in the defense and aerospace sector. Every feature exists because it solved a problem in real IMS work — not because it looked good in a feature list.</p>
+        <p class="support-text">Found a bug, hit a snag, or have an idea for what should ship next? Email me directly.</p>
+        <div class="support-actions">
+          <a href={`mailto:${SITE.supportEmail}`} class="btn btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            {SITE.supportEmail}
+          </a>
+          <a href={SITE.githubRepo} class="btn btn-secondary" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            View on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>© {SITE.copyrightYear} {SITE.author}</span>
+        <span>{SITE.supportEmail}</span>
+      </div>
+    </footer>
+
+    <style>
+      .site-header {
+        border-bottom: 0.5px solid var(--color-border);
+        position: sticky;
+        top: 0;
+        background: rgba(5, 11, 23, 0.85);
+        backdrop-filter: blur(12px);
+        z-index: 10;
+      }
+      .header-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px var(--content-padding);
+      }
+      .logo img {
+        height: 28px;
+        width: auto;
+      }
+      .nav-main {
+        display: flex;
+        gap: 28px;
+      }
+      .nav-main a {
+        color: var(--color-text-muted);
+        font-size: 13px;
+        font-weight: 500;
+      }
+      .nav-main a:hover {
+        color: var(--color-text);
+      }
+      .header-cta .btn-sm {
+        padding: 7px 14px;
+        font-size: 12px;
+      }
+      .subnav {
+        border-top: 0.5px solid var(--color-border);
+        border-bottom: 0.5px solid var(--color-border);
+      }
+      .subnav-inner {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        padding: 11px var(--content-padding);
+        font-size: 11px;
+        color: var(--color-text-muted);
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        position: relative;
+        padding: 80px 0 56px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .particles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .particles span {
+        position: absolute;
+        background: var(--color-accent);
+        border-radius: 50%;
+      }
+      .particles span:nth-child(odd) {
+        background: var(--color-accent-bright);
+      }
+      .release-badge {
+        display: inline-block;
+        padding: 5px 12px;
+        background: var(--color-accent-bg);
+        border: 0.5px solid var(--color-border-accent-strong);
+        border-radius: var(--radius-md);
+        color: var(--color-accent);
+        font-size: 11px;
+        margin-bottom: 28px;
+        letter-spacing: 0.04em;
+      }
+      .hero-sub {
+        color: var(--color-text-muted);
+        font-size: 15px;
+        line-height: 1.7;
+        max-width: 560px;
+        margin: 20px auto 36px;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .credibility {
+        padding: 24px 0 56px;
+      }
+      .credibility-eyebrow {
+        color: var(--color-text-dim);
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        text-align: center;
+        margin-bottom: 14px;
+      }
+      .credibility-list {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        align-items: center;
+        opacity: 0.6;
+        color: var(--color-text-muted);
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        flex-wrap: wrap;
+      }
+      .credibility-list .dot {
+        color: var(--color-text-dim);
+      }
+
+      .features {
+        padding: 56px 0;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+      .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 14px;
+      }
+      .feature-card {
+        background: var(--color-bg-card);
+        border: 0.5px solid var(--color-border-accent);
+        border-radius: var(--radius-lg);
+        padding: 22px;
+      }
+      .feature-icon {
+        width: 36px;
+        height: 36px;
+        background: var(--color-accent-bg);
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 14px;
+        color: var(--color-accent);
+      }
+      .feature-card h3 {
+        font-size: 15px;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .feature-card p {
+        color: var(--color-text-muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .screenshot-section {
+        padding: 0 0 56px;
+      }
+      .screenshot-card {
+        background: var(--color-bg-card);
+        border: 0.5px solid var(--color-border-accent);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+      }
+      .screenshot-card h3 {
+        font-size: 20px;
+        margin-bottom: 6px;
+      }
+      .screenshot-caption {
+        color: var(--color-text-muted);
+        font-size: 13px;
+        margin-bottom: 20px;
+      }
+      .screenshot-frame {
+        background: var(--color-bg);
+        border-radius: var(--radius-md);
+        border: 0.5px solid var(--color-border-accent);
+        padding: 8px;
+      }
+      .screenshot-placeholder {
+        background: var(--color-bg);
+        border-radius: var(--radius-sm);
+        height: 240px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-text-dim);
+        text-align: center;
+        gap: 8px;
+      }
+      .screenshot-placeholder p {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--color-text-muted);
+        margin-top: 8px;
+      }
+      .screenshot-placeholder small {
+        font-size: 11px;
+      }
+
+      .install {
+        padding: 56px 0;
+        border-top: 0.5px solid var(--color-border);
+      }
+      .install-inner {
+        text-align: center;
+      }
+      .install-sub {
+        color: var(--color-text-muted);
+        font-size: 14px;
+        max-width: 560px;
+        margin: 12px auto 32px;
+        line-height: 1.7;
+      }
+      .install-steps {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        max-width: 560px;
+        margin: 0 auto 36px;
+        text-align: left;
+      }
+      .install-step {
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        background: var(--color-bg-card);
+        border: 0.5px solid var(--color-border-accent);
+        border-radius: var(--radius-md);
+        padding: 16px 18px;
+      }
+      .step-number {
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        background: var(--color-accent-bg);
+        color: var(--color-accent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .install-step p {
+        color: var(--color-text-muted);
+        font-size: 13px;
+        line-height: 1.6;
+        margin: 2px 0 0;
+      }
+      .install-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .btn-lg {
+        padding: 13px 26px;
+        font-size: 14px;
+      }
+      .install-meta {
+        color: var(--color-text-dim);
+        font-size: 11px;
+      }
+
+      .support {
+        padding: 56px 0;
+        border-top: 0.5px solid var(--color-border);
+      }
+      .support-inner {
+        text-align: center;
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      .support-text {
+        color: var(--color-text-muted);
+        font-size: 14px;
+        margin: 16px 0;
+      }
+      .support-actions {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        margin-top: 28px;
+        flex-wrap: wrap;
+      }
+
+      .site-footer {
+        border-top: 0.5px solid var(--color-border);
+        padding: 18px 0;
+      }
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        font-size: 11px;
+        color: var(--color-text-dim);
+      }
+
+      @media (max-width: 768px) {
+        .nav-main { display: none; }
+        .header-inner { padding: 12px var(--content-padding); }
+        .subnav-inner { gap: 14px; padding: 10px var(--content-padding); }
+        .hero { padding: 56px 0 40px; }
+        .credibility-list { gap: 10px; font-size: 11px; }
+        .credibility-list .dot { display: none; }
+        .features { padding: 40px 0; }
+        .install { padding: 40px 0; }
+        .support { padding: 40px 0; }
+        .features-grid { grid-template-columns: 1fr; }
+      }
+
+      @media (max-width: 480px) {
+        .footer-inner {
+          flex-direction: column;
+          gap: 6px;
+          text-align: center;
+        }
+      }
+    </style>
+
+  </body>
+</html>
